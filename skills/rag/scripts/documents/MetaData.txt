@@ -1,0 +1,862 @@
+DOCUMENT: Trestle (CoreLogic) Property Resource Metadata - Data Dictionary
+RESOURCE: Property
+SOURCE URL: https://api-trestle.corelogic.com/trestle/Documentation/MetaData/Resource/Property
+SNAPSHOT DATE: 5/13/24
+ODATA ENDPOINT: GET /trestle/odata/Property
+RETS ENDPOINT: GET /trestle/rets/search?SearchType=Property&Class=Property
+
+FORMAT NOTE: Each field entry below is one line in the form
+  FieldName (DataType [Size]): Description
+"Enum" means the value comes from a pick list (the enum type name follows). "Decimal 14.2" means up to 14 digits with 2 decimal places. Fields whose source description only repeated the field name are marked "No description provided in source."
+
+==========================================================================
+KEY FACTS ABOUT THE PROPERTY RESOURCE
+==========================================================================
+
+- ListingKey is the primary key and uniquely identifies records in the Property resource.
+- InKeyIndex fields may be queried in batches of up to 300,000 records at a time. The InKeyIndex fields are: ListingId, ListingKey, ModificationTimestamp, PhotosChangeTimestamp, PhotosCount, PostalCode, StandardStatus.
+- Fields in the source marked "InKey" or "Key" are the indexed/key fields (ListingId, ListingKey, ModificationTimestamp, PhotosChangeTimestamp, PhotosCount, PostalCode, StandardStatus, and similar).
+- Phone-number fields all use the convention: North American 10-digit numbers formatted ###-###-#### (hyphen separated); other conventions use the common local standard; international numbers are preceded by a plus symbol. Phone fields are String(16) unless noted.
+- Extension fields (names ending in Ext) are String(10): the extension of the given phone number, if applicable.
+
+==========================================================================
+EXPANDS (RELATED RESOURCES)
+==========================================================================
+
+The Property resource can expand to the following related resources (Name -> Target type):
+BuyerAgent -> Member
+BuyerOffice -> Office
+CoBuyerAgent -> Member
+CoBuyerOffice -> Office
+CoListAgent -> Member
+CoListOffice -> Office
+CustomProperty -> CustomProperty
+ListAgent -> Member
+ListOffice -> Office
+Media -> Media
+OpenHouse -> OpenHouse
+Rooms -> PropertyRooms
+UnitTypes -> PropertyUnitTypes
+
+==========================================================================
+FIELDS: A
+==========================================================================
+
+AboveGradeFinishedArea (Decimal 14.2): Finished area within the structure that is at or above the surface of the ground.
+AboveGradeFinishedAreaSource (Enum AreaSource): The source of the measurements. Pick list showing the source, e.g. Agent, Assessor, Estimate.
+AboveGradeFinishedAreaUnits (Enum AreaUnits): Pick list of the unit of measurement for the area (e.g., Square Feet, Square Meters).
+AboveGradeUnfinishedArea (Decimal 14.2): Unfinished area within the structure that is at or above the surface of the ground.
+AboveGradeUnfinishedAreaSource (Enum AreaSource): The source of the measurements of the unfinished area above grade (e.g., Agent, Assessor, Estimate).
+AboveGradeUnfinishedAreaUnits (Enum AreaUnits): Pick list of the unit of measurement for the unfinished area above grade (e.g., Square Feet, Square Meters).
+AccessCode (String 25): If the property is behind an unmanned security gate such as in a gated community, the code to gain access through the secured gate.
+AccessibilityFeatures (Enum AccessibilityFeatures): A list or description of the accessibility features included in the sale/lease.
+ActivationDate (DateTime): Expresses when the listing agent intends to change the property to the Active status.
+AdditionalParcelsDescription (String 255): If additional parcels are included in the sale, a comma-separated list of those parcel IDs. Do not include the first or primary parcel number; that belongs in the ParcelNumber field.
+AdditionalParcelsYN (Boolean): Are there more than one parcel or lot included in the sale?
+AnchorsCoTenants (String 1024): The main or most notable tenants as well as other tenants of the shopping center or mall in which the commercial property is located.
+Appliances (Enum Appliances): A list of the appliances that will be included in the sale/lease of the property.
+ArchitecturalStyle (Enum ArchitecturalStyle): A list describing the style of the structure. For example, Victorian, Ranch, Craftsman.
+AssociationAmenities (Enum AssociationAmenities): Amenities provided by the Home Owners Association, Mobile Park or Complex. For example Pool, Clubhouse.
+AssociationFee (Decimal 14.2): A fee paid by the homeowner to the Home Owners Association (HOA) for upkeep of the common area, neighborhood or other association-related benefits.
+AssociationFee2 (Decimal 14.2): A fee paid by the homeowner to the second of two Home Owners Associations, for upkeep of the common area, neighborhood or other association-related benefits.
+AssociationFee2Frequency (Enum FeeFrequency): The frequency the second association fee is paid. For example, Weekly, Monthly, Annually, Bi-Monthly, One Time.
+AssociationFee3 (Decimal 14.2): No description provided in source (third association fee).
+AssociationFee3Frequency (Enum FeeFrequency): No description provided in source (frequency of third association fee).
+AssociationFeeFrequency (Enum FeeFrequency): The frequency the association fee is paid. For example, Weekly, Monthly, Annually, Bi-Monthly, One Time.
+AssociationFeeIncludes (Enum AssociationFeeIncludes): Services included with the association fee. For example Landscaping, Trash, Water.
+AssociationName (String 50): The name of the Home Owners Association.
+AssociationName2 (String 50): The name of the second of two Home Owners Associations.
+AssociationPhone (String 16): The phone number of the Home Owners Association. Uses the standard phone format.
+AssociationPhone2 (String 16): The phone number of the second of two Home Owners Associations. Uses the standard phone format.
+AssociationYN (Boolean): Is there a Home Owners Association. A separate Y/N field is needed because not all associations have dues.
+AttachedGarageYN (Boolean): Flag indicating that a garage is attached to the main/primary dwelling. If more than one garage structure exists, set to Yes if any garage is attached to the main structure.
+AttributionContact (String 120): No description provided in source.
+AvailabilityDate (DateTime): The date the property will be available for possession/occupation.
+AvailableLeaseType (Enum ExistingLeaseType): Information about the available types of lease for the property (i.e., Net, NNN, NN, Gross, Absolute Net, Escalation Clause, Ground Lease).
+
+==========================================================================
+FIELDS: B (Back on Market, Basement, Bathrooms, Bedrooms, Below Grade, Building, Buyer fields)
+==========================================================================
+
+BackOnMarketDate (DateTime): The date a listing, which had previously gone off market, went back to being on market. Typically reflects contractual dates. (System timestamps should use the term Timestamp rather than Date.)
+Basement (Enum Basement): Information and features about the basement. i.e. None/Slab, Finished, Partially Finished, Crawl Space, Dirt, Outside Entrance, Radon Mitigation.
+BasementYN (Boolean): Does the property have a basement?
+BathroomsFull (Int32 4): A room containing all 4 of the 4 elements constituting a bath (Toilet, Sink, Bathtub, Shower Head). A Full Bath typically contains Sink, Toilet, Tub and Shower Head (in tub or stall). Some consider Sink, Toilet and Tub (without shower) a Full Bath; others consider it a Three Quarter Bath. If BathroomsThreeQuarter is not in use, this field may represent the sum of all Full and Three Quarter bathrooms.
+BathroomsHalf (Int32 4): A room containing 2 of the 4 bath elements. A Half Bath typically contains a Sink and Toilet.
+BathroomsOneQuarter (Int32 4): A room containing 1 of the 4 bath elements. Examples are a vanity with a sink or a WC (Water Closet: a room with only a toilet).
+BathroomsPartial (Int32 4): The number of partial bathrooms. Used with BathroomsFull, it replaces (or is the sum of) all Half and One Quarter bathrooms; if BathroomsThreeQuarter is not used, BathroomsFull replaces (or is the sum of) all Full and Three Quarter baths. Should not be used with BathroomsOneQuarter or BathroomsHalf.
+BathroomsThreeQuarter (Int32 4): A room containing 3 of the 4 bath elements. A typical Three Quarter Bath contains Sink, Toilet and Shower. Some consider Sink, Toilet and Tub (without shower) a Three Quarter Bath; others a Full Bath.
+BathroomsTotalInteger (Int32 4): The simple sum of the number of bathrooms. For example, two Full Bathrooms and one Half Bathroom gives a Bathrooms Total Integer of 3. Expressing this as 2.5 requires a non-standard field name; decimal-based bathrooms are not recommended.
+BedroomsPossible (Int32 4): The sum of BedroomsTotal plus other rooms that may be used as a bedroom but are not defined as a bedroom per local policy.
+BedroomsTotal (Int32 4): The total number of bedrooms in the dwelling.
+BelowGradeFinishedArea (Decimal 14.2): Finished area within the structure that is below ground.
+BelowGradeFinishedAreaSource (Enum AreaSource): The source of the measurements (e.g. Agent, Assessor, Estimate).
+BelowGradeFinishedAreaUnits (Enum AreaUnits): Unit of measurement for the area (e.g. Square Feet, Square Meters, Acres).
+BelowGradeUnfinishedArea (Decimal 14.2): Unfinished area within the structure that is below the surface of the ground.
+BelowGradeUnfinishedAreaSource (Enum AreaSource): The source of the measurements of the unfinished area below grade (e.g., Agent, Assessor, Estimate).
+BelowGradeUnfinishedAreaUnits (Enum AreaUnits): Unit of measurement for the unfinished area below grade (e.g., Square Feet, Square Meters).
+BodyType (Enum BodyType): Type of mobile home.
+BuilderModel (String 50): The builder's model name or number for the property.
+BuilderName (String 50): Name of the builder of the property or builder's tract.
+BuildingAreaSource (Enum AreaSource): The source of the measurements (e.g. Agent, Assessor, Estimate).
+BuildingAreaTotal (Decimal 14.2): Total area of the structure. Includes both finished and unfinished areas.
+BuildingAreaUnits (Enum AreaUnits): Unit of measurement for the area (e.g. Square Feet, Square Meters, Acres).
+BuildingFeatures (Enum BuildingFeatures): Features or amenities of the building or business park.
+BuildingName (String 50): Name of the building or business park.
+BusinessName (String 255): Name of the business being sold.
+BusinessType (Enum BusinessType): The type of business being sold. Retail, Wholesale, Grocery, Food & Bev, etc.
+
+--- Buyer agent, buyer office, buyer financing, and buyer compensation fields ---
+
+BuyerAgentAOR (Enum AOR): The Buyer's Agent's Board or Association of REALTORS.
+BuyerAgentDesignation (Enum BuyerAgentDesignation): Designations and certifications acknowledging experience and expertise in various real estate sectors, awarded by NAR and each affiliated group upon completion of required courses.
+BuyerAgentDirectPhone (String 16): Buyer agent direct phone number. Standard phone format.
+BuyerAgentEmail (String 80): The email address of the Buyer's Agent.
+BuyerAgentFax (String 16): Buyer agent fax number. Standard phone format.
+BuyerAgentFirstName (String 50): The first name of the buyer's agent.
+BuyerAgentFullName (String 150): The full name of the buyer's agent (First Middle Last).
+BuyerAgentHomePhone (String 16): Buyer agent home phone. Standard phone format.
+BuyerAgentKey (String 20): A system unique identifier. In aggregation systems, the Key is the system unique identifier from the system the record was just retrieved from. May be identical to the related xxxId identifier, but the key is guaranteed unique for this record set. Foreign key relating to the Member resource's MemberKey.
+BuyerAgentKeyNumeric (Int32 4): No description provided in source.
+BuyerAgentLastName (String 50): The last name of the buyer's agent.
+BuyerAgentMiddleName (String 50): The middle name of the buyer's agent.
+BuyerAgentMlsId (String 25): The local, well-known identifier. May not be unique, specifically in aggregation systems; in that case this value should be the identifier from the original system.
+BuyerAgentMobilePhone (String 16): Buyer agent mobile phone. Standard phone format.
+BuyerAgentNamePrefix (String 10): Prefix to the name (e.g. Dr., Mr., Ms.).
+BuyerAgentNameSuffix (String 10): Suffix to the BuyerAgentLastName (e.g. Esq., Jr., III).
+BuyerAgentNationalAssociationId (String 30): The national association ID of the buyer's agent (e.g., the NRDS number in the U.S.).
+BuyerAgentOfficePhone (String 16): Buyer agent office phone. Standard phone format.
+BuyerAgentOfficePhoneExt (String 10): The extension of the given phone number (if applicable).
+BuyerAgentPager (String 16): Buyer agent pager number. Standard phone format.
+BuyerAgentPreferredPhone (String 16): Buyer agent preferred phone. Standard phone format.
+BuyerAgentPreferredPhoneExt (String 10): The extension of the given phone number (if applicable).
+BuyerAgentStateLicense (String 50): The license of the buyer's agent. Separate multiple licenses with a comma and space.
+BuyerAgentTollFreePhone (String 16): Buyer agent toll-free phone. Standard phone format.
+BuyerAgentURL (String 8000): The website URI of the buyer's agent.
+BuyerAgentVoiceMail (String 16): Buyer agent voicemail number. Standard phone format.
+BuyerAgentVoiceMailExt (String 10): The extension of the given phone number (if applicable).
+BuyerBrokerageCompensation (String 50): The total commission to be paid for this sale, expressed as either a percentage or a constant currency amount.
+BuyerBrokerageCompensationType (Enum CompensationType): A list of types to clarify the value entered in BuyerBrokerageCompensation. For example $, % or some other clarification.
+BuyerFinancing (Enum BuyerFinancing): Options that describe the type of financing used. Used when setting a listing to Closed. i.e. cash, FHA loan.
+BuyerOfficeAOR (Enum AOR): The buyer's office's board or association of REALTORS.
+BuyerOfficeEmail (String 80): The email address of the Buyer's Office.
+BuyerOfficeFax (String 16): Buyer office fax. Standard phone format.
+BuyerOfficeKey (String 20): A system unique identifier (see BuyerAgentKey). Foreign key relating to the Office resource's OfficeKey.
+BuyerOfficeKeyNumeric (Int32 4): No description provided in source.
+BuyerOfficeMlsId (String 25): The local, well-known identifier. May not be unique in aggregation systems; should be the identifier from the original system.
+BuyerOfficeName (String 255): The legal name of the brokerage representing the buyer.
+BuyerOfficeNationalAssociationId (String 30): The national association ID of the buyer's office (e.g., the NRDS number in the U.S.).
+BuyerOfficePhone (String 16): Buyer office phone. Standard phone format.
+BuyerOfficePhoneExt (String 10): The extension of the given phone number (if applicable).
+BuyerOfficeURL (String 8000): The website URI for the buyer's office.
+BuyerTeamKey (String 255): A system unique identifier (see BuyerAgentKey). Foreign key relating to the Teams resource's TeamKey.
+BuyerTeamKeyNumeric (Int32 4): No description provided in source.
+BuyerTeamName (String 50): The name of the team representing the buyer.
+
+==========================================================================
+FIELDS: C (Cable through Cumulative Days on Market)
+==========================================================================
+
+CableTvExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+CancellationDate (DateTime): Date the listing contract between the seller and listing agent was cancelled. Date entered by the agent reflecting when the change occurred contractually, not a timestamp of when the change was made in the MLS.
+CapRate (Decimal 5.2): Cap Rate is equivalent to the return on investment you would receive if you pay cash for a property. The ratio between the net operating income produced by an asset and its capital cost (original price paid) or alternatively its current market value.
+CarportSpaces (Decimal 14.2): The number of carport spaces included in the sale.
+CarportYN (Boolean): Flag indicating that the listing has a car port. May be T/F, Y/N or other indicator; may be null.
+CarrierRoute (String 9): The group of addresses to which the USPS assigns the same code to aid in mail delivery. 9 digits: 5 numbers for the ZIP Code, one letter for the carrier route type, and 3 numbers for the carrier route number.
+City (String 50): The city in listing address.
+CityRegion (String 150): A sub-section or area of a defined city. Examples: SOHO in New York, NY; Ironbound in Newark, NJ; Inside the Beltway.
+CLIP (Int64 10): No description provided in source.
+CloseDate (DateTime): With for-sale listings, the date the purchase agreement was fulfilled. With lease listings, the date the requirements were fulfilled, such as contract and/or deposit. Date entered by the agent reflecting when the change occurred contractually, not a timestamp of when the change was made in the MLS.
+ClosePrice (Decimal 14.2): The amount of money paid by the purchaser to the seller for the property under the agreement.
+
+--- Co-buyer agent and co-buyer office fields ---
+
+CoBuyerAgentAOR (Enum AOR): The Co Buyer's Agent's Board or Association of REALTORS.
+CoBuyerAgentDesignation (Enum CoBuyerAgentDesignation): Designations and certifications acknowledging experience and expertise, awarded by NAR and affiliated groups.
+CoBuyerAgentDirectPhone (String 16): Co-buyer agent direct phone. Standard phone format.
+CoBuyerAgentEmail (String 80): The email address of the Buyer's Co Agent.
+CoBuyerAgentFax (String 16): Co-buyer agent fax. Standard phone format.
+CoBuyerAgentFirstName (String 50): The first name of the buyer's co-agent.
+CoBuyerAgentFullName (String 150): The full name of the buyer's co-agent (First Middle Last).
+CoBuyerAgentHomePhone (String 16): Co-buyer agent home phone. Standard phone format.
+CoBuyerAgentKey (String 20): A system unique identifier (see BuyerAgentKey). Foreign key relating to the Member resource's MemberKey.
+CoBuyerAgentKeyNumeric (Int32 4): No description provided in source.
+CoBuyerAgentLastName (String 50): The last name of the buyer's co-agent.
+CoBuyerAgentMiddleName (String 50): The middle name of the buyer's co-agent.
+CoBuyerAgentMlsId (String 25): The local, well-known identifier. May not be unique in aggregation systems.
+CoBuyerAgentMobilePhone (String 16): Co-buyer agent mobile phone. Standard phone format.
+CoBuyerAgentNamePrefix (String 10): Prefix to the name (e.g. Dr., Mr., Ms.).
+CoBuyerAgentNameSuffix (String 10): Suffix to the CoBuyerAgentLastName (e.g. Esq., Jr., III).
+CoBuyerAgentNationalAssociationId (String 30): The national association ID of the co-buyer's agent (e.g., the NRDS number in the U.S.).
+CoBuyerAgentOfficePhone (String 16): Co-buyer agent office phone. Standard phone format.
+CoBuyerAgentOfficePhoneExt (String 10): The extension of the given phone number (if applicable).
+CoBuyerAgentPager (String 16): Co-buyer agent pager. Standard phone format.
+CoBuyerAgentPreferredPhone (String 16): Co-buyer agent preferred phone. Standard phone format.
+CoBuyerAgentPreferredPhoneExt (String 10): The extension of the given phone number (if applicable).
+CoBuyerAgentStateLicense (String 50): The license of the co-buyer's agent. Separate multiple licenses with a comma and space.
+CoBuyerAgentTollFreePhone (String 16): Co-buyer agent toll-free phone. Standard phone format.
+CoBuyerAgentURL (String 8000): The website URI of the co-buyer's agent.
+CoBuyerAgentVoiceMail (String 16): Co-buyer agent voicemail. Standard phone format.
+CoBuyerAgentVoiceMailExt (String 10): The extension of the given phone number (if applicable).
+CoBuyerOfficeAOR (Enum AOR): The Co Buyer's Office's Board or Association of REALTORS.
+CoBuyerOfficeEmail (String 80): The email address of the Buyer's Co Office.
+CoBuyerOfficeFax (String 16): Co-buyer office fax. Standard phone format.
+CoBuyerOfficeKey (String 20): A system unique identifier (see BuyerAgentKey). Foreign key relating to the Office resource's OfficeKey.
+CoBuyerOfficeKeyNumeric (Int32 4): No description provided in source.
+CoBuyerOfficeMlsId (String 25): The local, well-known identifier. May not be unique in aggregation systems.
+CoBuyerOfficeName (String 255): The legal name of the brokerage co-representing the buyer.
+CoBuyerOfficeNationalAssociationId (String 30): The national association ID of the co-buyer's office (e.g., the NRDS number in the U.S.).
+CoBuyerOfficePhone (String 16): Co-buyer office phone. Standard phone format.
+CoBuyerOfficePhoneExt (String 10): The extension of the given phone number (if applicable).
+CoBuyerOfficeURL (String 8000): The website URI for the co-buyer's office.
+
+--- Second and third co-listing agent fields (no descriptions provided in source; each description repeats the field name) ---
+
+CoListAgent2AOR (Enum AOR): No description provided in source.
+CoListAgent2DirectPhone (String 16): No description provided in source.
+CoListAgent2Email (String 80): No description provided in source.
+CoListAgent2FirstName (String 50): No description provided in source.
+CoListAgent2FullName (String 150): No description provided in source.
+CoListAgent2HomePhone (String 16): No description provided in source.
+CoListAgent2Key (String 50): No description provided in source.
+CoListAgent2LastName (String 50): No description provided in source.
+CoListAgent2MiddleName (String 50): No description provided in source.
+CoListAgent2MlsId (String 25): No description provided in source.
+CoListAgent2MobilePhone (String 16): No description provided in source.
+CoListAgent2NationalAssociationId (String 30): No description provided in source.
+CoListAgent2Nickname (String 100): No description provided in source.
+CoListAgent2OfficePhone (String 16): No description provided in source.
+CoListAgent2PreferredPhone (String 16): No description provided in source.
+CoListAgent2StateLicense (String 50): No description provided in source.
+CoListAgent2URL (String 8000): No description provided in source.
+CoListAgent3AOR (Enum AOR): No description provided in source.
+CoListAgent3DirectPhone (String 16): No description provided in source.
+CoListAgent3Email (String 80): No description provided in source.
+CoListAgent3FirstName (String 50): No description provided in source.
+CoListAgent3FullName (String 150): No description provided in source.
+CoListAgent3HomePhone (String 16): No description provided in source.
+CoListAgent3Key (String 50): No description provided in source.
+CoListAgent3LastName (String 50): No description provided in source.
+CoListAgent3MiddleName (String 50): No description provided in source.
+CoListAgent3MlsId (String 25): No description provided in source.
+CoListAgent3MobilePhone (String 16): No description provided in source.
+CoListAgent3NationalAssociationId (String 30): No description provided in source.
+CoListAgent3Nickname (String 100): No description provided in source.
+CoListAgent3OfficePhone (String 16): No description provided in source.
+CoListAgent3PreferredPhone (String 16): No description provided in source.
+CoListAgent3StateLicense (String 50): No description provided in source.
+CoListAgent3URL (String 8000): No description provided in source.
+
+--- Co-listing agent fields ---
+
+CoListAgentAOR (Enum AOR): The Co Listing Agent's Board or Association of REALTORS.
+CoListAgentDesignation (Enum CoListAgentDesignation): Designations and certifications acknowledging experience and expertise, awarded by NAR and affiliated groups.
+CoListAgentDirectPhone (String 16): Co-listing agent direct phone. Standard phone format.
+CoListAgentEmail (String 80): The email address of the Co Listing Agent.
+CoListAgentFax (String 16): Co-listing agent fax. Standard phone format.
+CoListAgentFirstName (String 50): The first name of the co-listing agent.
+CoListAgentFullName (String 150): The full name of the co-listing agent (First Middle Last).
+CoListAgentHomePhone (String 16): Co-listing agent home phone. Standard phone format.
+CoListAgentKey (String 20): A system unique identifier (see BuyerAgentKey). Foreign key relating to the Member resource's MemberKey.
+CoListAgentKeyNumeric (Int32 4): No description provided in source.
+CoListAgentLastName (String 50): The last name of the co-listing agent.
+CoListAgentMiddleName (String 50): The middle name of the co-listing agent.
+CoListAgentMlsId (String 25): The local, well-known identifier. May not be unique in aggregation systems.
+CoListAgentMobilePhone (String 16): Co-listing agent mobile phone. Standard phone format.
+CoListAgentNamePrefix (String 10): Prefix to the name (e.g. Dr., Mr., Ms.).
+CoListAgentNameSuffix (String 10): Suffix to the CoListAgentLastName (e.g. Esq., Jr., III).
+CoListAgentNationalAssociationId (String 30): The national association ID of the co-listing agent (e.g., the NRDS number in the U.S.).
+CoListAgentNickname (String 100): No description provided in source.
+CoListAgentOfficePhone (String 16): Co-listing agent office phone. Standard phone format.
+CoListAgentOfficePhoneExt (String 10): The extension of the given phone number (if applicable).
+CoListAgentPager (String 16): Co-listing agent pager. Standard phone format.
+CoListAgentPreferredPhone (String 16): Co-listing agent preferred phone. Standard phone format.
+CoListAgentPreferredPhoneExt (String 10): The extension of the given phone number (if applicable).
+CoListAgentStateLicense (String 50): The license of the co-listing agent. Separate multiple licenses with a comma and space.
+CoListAgentTollFreePhone (String 16): Co-listing agent toll-free phone. Standard phone format.
+CoListAgentURL (String 8000): The website URI of the co-listing agent.
+CoListAgentVoiceMail (String 16): Co-listing agent voicemail. Standard phone format.
+CoListAgentVoiceMailExt (String 10): The extension of the given phone number (if applicable).
+
+--- Second co-listing office and co-listing office fields ---
+
+CoListOffice2AOR (Enum AOR): No description provided in source.
+CoListOffice2Email (String 80): No description provided in source.
+CoListOffice2Key (String 50): No description provided in source.
+CoListOffice2MlsId (String 25): No description provided in source.
+CoListOffice2Name (String 255): No description provided in source.
+CoListOffice2Phone (String 16): No description provided in source.
+CoListOffice2URL (String 8000): No description provided in source.
+CoListOfficeAOR (Enum AOR): The Co Listing Office's Board or Association of REALTORS.
+CoListOfficeEmail (String 80): The email address of the Co Listing Office.
+CoListOfficeFax (String 16): Co-listing office fax. Standard phone format.
+CoListOfficeKey (String 20): A system unique identifier (see BuyerAgentKey). Foreign key relating to the Office resource's OfficeKey.
+CoListOfficeKeyNumeric (Int32 4): No description provided in source.
+CoListOfficeMlsId (String 25): The local, well-known identifier. May not be unique in aggregation systems.
+CoListOfficeName (String 255): The legal name of the brokerage co-representing the seller.
+CoListOfficeNationalAssociationId (String 30): The national association ID of the co-listing office (e.g., the NRDS number in the U.S.).
+CoListOfficePhone (String 16): Co-listing office phone. Standard phone format.
+CoListOfficePhoneExt (String 10): The extension of the given phone number (if applicable).
+CoListOfficeURL (String 8000): The website URI for the co-listing office.
+
+--- Other C fields ---
+
+CommonInterest (Enum CommonInterest): Common Interest is a type of ownership in a property composed of an individual lot or unit and a share of the ownership or use of common areas. A Common Interest Development (CID) is usually governed by a recorded set of Covenants, Conditions & Restrictions (CC&Rs).
+CommonWalls (Enum CommonWalls): Multi-select list with options like 1 Common Wall, 2 Common Walls, No Common Walls, No One Above, No One Below. Implementation should prevent illogical combinations and stay consistent with the PropertyAttachedYN field.
+CommunityFeatures (Enum CommunityFeatures): A list of features related to, or available within, the community.
+CompensationComments (String 255): No description provided in source.
+CompSaleYN (Boolean): Indicates whether or not this sale was entered for comparative purposes.
+Concessions (Enum Concessions): Are there concessions included in the sales agreement? Yes, No or Call Listing Agent.
+ConcessionsAmount (Int32 4): The dollar amount of the concessions. If concessions are made by the seller, some may subtract this value from the sales price to calculate true price. If made by the buyer, some may add it to the sale price. Concessions made by both should be subtracted from each other to give a net value; details of the calculation should go in the ConcessionsComments field.
+ConcessionsComments (String 200): Comments describing the concessions made by the buyer or the seller.
+ConstructionMaterials (Enum ConstructionMaterials): A list of the materials used in the construction of the property.
+ContinentRegion (String 150): A sub-section or area of a continent. Examples: Southern Europe, Scandinavia.
+Contingency (String 1024): A list of contingencies that must be satisfied in order to complete the transaction.
+ContingentDate (DateTime): The date an offer was made with a contingency. The listing remains On Market. Date entered by the agent reflecting when the change occurred contractually, not a system timestamp.
+ContractStatusChangeDate (DateTime): The date of the listing's contractual status change. Not necessarily the time the agent made the change in the MLS system, but the date of the contractual change.
+Cooling (Enum Cooling): A list describing the cooling or air conditioning features of the property.
+CoolingYN (Boolean): The property has cooling or air conditioning.
+CopyrightNotice (String 500): Notice of the legal rights of the owner of the information or data.
+Country (Enum Country): The country abbreviation in a postal address.
+CountryRegion (String 150): A sub-section or area of a defined country. Examples: Napa Valley in the US, the Amalfi Coast in Italy.
+CountyOrParish (String 50): The County, Parish or other regional authority.
+CoveredSpaces (Decimal 14.2): The total number of garage and carport spaces.
+CropsIncludedYN (Boolean): Are crops included in the sale of the property.
+CrossStreet (String 50): Nearest cross streets to the property. In addition to, and independent of, the driving directions field.
+CultivatedArea (Decimal 14.2): Measurement or percentage of the property that has been cultivated.
+CumulativeDaysOnMarket (Int32 4): CDOM. The number of days the property is on market, as defined by the MLS business rules.
+CurrentFinancing (Enum CurrentFinancing): Options describing the type of financing the seller currently has in place for the property being sold. i.e. cash, assumable, FHA loan.
+CurrentPrice (Decimal 14.2): No description provided in source.
+CurrentUse (Enum CurrentOrPossibleUse): The type(s) of current use of the property. Important for understanding the condition of the land and its appropriateness for intended use.
+
+==========================================================================
+FIELDS: D (Days on Market, Distance-to fields, Documents, Door)
+==========================================================================
+
+DaysOnMarket (Int32 4): DOM. The number of days the listing is on market, as defined by the MLS business rules.
+DaysOnMarketReplication (Int32 4): No description provided in source.
+DaysOnMarketReplicationDate (DateTime): No description provided in source.
+DaysOnMarketReplicationIncreasingYN (Boolean): No description provided in source.
+DevelopmentStatus (Enum DevelopmentStatus): The development status of the property. An important factor in selling, purchasing and developing land.
+DirectionFaces (Enum DirectionFaces): The compass direction that the main entrance to the building faces (North, South, East, West, SouthWest, etc.). Also known as building exposure.
+Directions (String 1024): Driving directions to the property.
+Disclaimer (String 500): Text that serves as the negation or limitation of the rights under a warranty given by a seller to a buyer.
+Disclosures (Enum Disclosures): Legal or pertinent information that should be disclosed to potential buyers' agents.
+DistanceToBusComments (String 255): A textual description of the distance to local bus stops.
+DistanceToBusNumeric (Int32 4): Numeric distance from the property to the nearest bus stop.
+DistanceToBusUnits (Enum LinearUnits): Unit of linear measurement (feet, meters, yards, kilometers, miles).
+DistanceToElectricComments (String 255): If the property does not currently have electrical utility, whether service is available and the distance.
+DistanceToElectricNumeric (Int32 4): Numeric distance from the property to the electrical utility.
+DistanceToElectricUnits (Enum LinearUnits): Unit of linear measurement (feet, meters, yards, kilometers, miles).
+DistanceToFreewayComments (String 255): A textual description of the distance to freeways.
+DistanceToFreewayNumeric (Int32 4): Numeric distance from the property to the nearest freeway.
+DistanceToFreewayUnits (Enum LinearUnits): Unit of linear measurement.
+DistanceToGasComments (String 255): If the property does not currently have natural gas utility, whether service is available and the distance.
+DistanceToGasNumeric (Int32 4): Numeric distance from the property to the gas utility.
+DistanceToGasUnits (Enum LinearUnits): Unit of linear measurement.
+DistanceToPhoneServiceComments (String 255): If the property does not currently have phone service, whether service is available and the distance.
+DistanceToPhoneServiceNumeric (Int32 4): Numeric distance from the property to the phone utility.
+DistanceToPhoneServiceUnits (Enum LinearUnits): Unit of linear measurement.
+DistanceToPlaceofWorshipComments (String 255): A textual description of the distance to local places of worship.
+DistanceToPlaceofWorshipNumeric (Int32 4): Numeric distance from the property to the nearest place of worship.
+DistanceToPlaceofWorshipUnits (Enum LinearUnits): Unit of linear measurement.
+DistanceToSchoolBusComments (String 255): Distance from the property to the nearest school bus pickup point.
+DistanceToSchoolBusNumeric (Int32 4): Numeric distance from the property to the nearest school bus pickup point.
+DistanceToSchoolBusUnits (Enum LinearUnits): Unit of linear measurement.
+DistanceToSchoolsComments (String 255): A textual description of the distance to local schools.
+DistanceToSchoolsNumeric (Int32 4): Numeric distance from the property to the nearest school.
+DistanceToSchoolsUnits (Enum LinearUnits): Unit of linear measurement.
+DistanceToSewerComments (String 255): If the property does not currently have sewer or septic, whether sewer service is available and the distance.
+DistanceToSewerNumeric (Int32 4): Numeric distance from the property to the sewer utility.
+DistanceToSewerUnits (Enum LinearUnits): Unit of linear measurement.
+DistanceToShoppingComments (String 255): A description of the distance to primary shopping sources such as groceries, gasoline, clothing or department stores.
+DistanceToShoppingNumeric (Int32 4): Numeric distance from the property to the nearest shopping.
+DistanceToShoppingUnits (Enum LinearUnits): Unit of linear measurement.
+DistanceToStreetComments (String 255): If the property does not have a maintained road or street adjacent to the lot, the conditions of access and distance to a maintained road.
+DistanceToStreetNumeric (Int32 4): Numeric distance from the property to the street.
+DistanceToStreetUnits (Enum LinearUnits): Unit of linear measurement.
+DistanceToWaterComments (String 255): If the property does not currently have water utility, whether service is available and the distance.
+DistanceToWaterNumeric (Int32 4): Numeric distance from the property to the water utility.
+DistanceToWaterUnits (Enum LinearUnits): Unit of linear measurement.
+DocumentsAvailable (Enum DocumentsAvailable): A list of the documents available for the property.
+DocumentsChangeTimestamp (DateTimeOffset): System-generated timestamp of when the last update or change to the documents for this listing was made.
+DocumentsCount (Int32 4): The total number of documents or supplements included with the listing.
+DOH1 (String 25): Department of Housing decal number for the mobile or manufactured home. For the first or only unit/section use DOH 1 over DOH 2 or 3.
+DOH2 (String 25): Department of Housing decal number for the mobile or manufactured home. For two units/sections use DOH 1 and 2 over DOH 3.
+DOH3 (String 25): Department of Housing decal number for the mobile or manufactured home. For three units/sections use DOH 1, 2 and 3 (source text says "two units/sections use DOH 1 and 2 over DOH 3").
+DoorFeatures (Enum DoorFeatures): A list of features or description of the doors included in the sale/lease.
+DualOrVariableRateCommissionYN (Boolean): A commission arrangement in which the seller agrees to pay a specified commission to the listing broker if the property is sold through the efforts of a cooperating broker, and a different commission amount if there is no cooperating broker or the sale occurs due to the seller's own efforts.
+DualVariableCompensationYN (Boolean): No description provided in source.
+
+==========================================================================
+FIELDS: E-F (Electric, Elementary School, Elevation, Estimated Close, Exterior, Farm, Features, Fireplace, Foundation, Frontage, Fuel)
+==========================================================================
+
+Electric (Enum Electric): Electric-service related features of the property (e.g. 110 Volt, 3 Phase, 220 Volt, RV Hookup). Note: the previous "Electric" field was renamed to DistanceToElectricComments.
+ElectricExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+ElectricOnPropertyYN (Boolean): Does the property currently have electrical utility available on the property.
+ElementarySchool (String 50): The name of the primary school having a catchment area that includes the property.
+ElementarySchoolDistrict (String 50): The name of the elementary school district having a catchment area that includes the property.
+Elevation (Int32 4): The elevation of the property in relation to sea level. Use ElevationUnits to communicate the unit (Feet or Meters).
+ElevationUnits (Enum LinearUnits): Unit of measurement used in the Elevation field (Feet, Meters).
+EntryLevel (Int32 4): The level within the structure (SFR or unit in a building) where the main entry to the dwelling is located. When a unit has one floor it is implicit that this is also the level of the unit itself.
+EntryLocation (String 50): Description of the main entry way. i.e. Elevator, Ground Level w/ Steps, Ground Level w/o Steps, Mid Level, Top Level.
+EstimatedCloseDate (DateTime): No description provided in source.
+Exclusions (String 1024): Elements of the property that will not be included in the sale. i.e. Chandeliers will be removed prior to close.
+ExistingLeaseType (Enum ExistingLeaseType): Status of the existing lease on the property. i.e. Net, NNN, NN, Gross, Absolute Net, Escalation Clause, Ground Lease.
+ExpirationDate (DateTime): The date when the listing agreement will expire. Date entered by the agent reflecting when the change occurred, or will occur, contractually, not a system timestamp. The expiration date of listings, prior to their expiration, cancellation, sale or lease, is confidential information and should be restricted to the agent and their managers, partners or broker.
+ExteriorFeatures (Enum ExteriorFeatures): Features or description of the exterior of the property included in the sale/lease.
+FarmCreditServiceInclYN (Boolean): Whether or not Farm Credit Service shares are included in the price of the property.
+FarmLandAreaSource (Enum AreaSource): The source of the measurements (Agent, Assessor, Estimate). Applies to all farm area fields (Cultivated, Pasture, Range, Wooded).
+FarmLandAreaUnits (Enum AreaUnits): Unit of measurement for the area (Square Feet, Square Meters, Acres). Applies to all farm area fields (Cultivated, Pasture, Range, Wooded).
+Fencing (Enum Fencing): Types of fencing found at the property being sold.
+FhaEligibility (Enum FhaEligibility): Options that describe the FHA eligibility of the property being sold.
+FinancialDataSource (Enum FinancialDataSource): The source of the rental information. For example Accountant, Owner.
+FireplaceFeatures (Enum FireplaceFeatures): Features or description of the fireplace(s) included in the sale/lease.
+FireplacesTotal (Int32 4): The total number of fireplaces included in the property.
+FireplaceYN (Boolean): Does the property include a fireplace.
+Flooring (Enum Flooring): The type(s) of flooring found within the property.
+FoundationArea (Decimal 14.2): The area or dimensions of the footprint of the structure on the lot.
+FoundationDetails (Enum FoundationDetails): The type(s) of foundation on which the property sits.
+FrontageLength (String 255): Textual description of the length of the frontages selected in the FrontageType field.
+FrontageType (Enum FrontageType): Types of frontage. i.e. Oceanfront, Lakefront, Golf course. Road frontage information belongs in RoadFrontageType and RoadSurfaceType.
+FuelExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+Furnished (Enum Furnished): The property being leased is furnished, unfurnished or partially furnished.
+FurnitureReplacementExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+
+==========================================================================
+FIELDS: G-H (Garage, Gardener, Grazing, Green, Gross Income, Heating, High School, Home Warranty, Horse)
+==========================================================================
+
+GarageSpaces (Decimal 14.2): The number of spaces in the garage(s).
+GarageYN (Boolean): Flag indicating that the listing has a garage. May be T/F, Y/N or other indicator; may be null.
+GardenerExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+GrazingPermitsBlmYN (Boolean): Whether the property owner has grazing permits from the Bureau of Land Management.
+GrazingPermitsForestServiceYN (Boolean): Whether the property owner has grazing permits from the Forestry Service.
+GrazingPermitsPrivateYN (Boolean): Whether the property owner has private grazing permits.
+GreenBuildingVerificationType (Enum GreenBuildingVerificationType): The name of the verification or certification awarded to a new or pre-existing residential or commercial structure (e.g., LEED, ENERGY STAR, ICC-700).
+GreenEnergyEfficient (Enum GreenEnergyEfficient): General green attributes such as energy-efficient doors or appliances, without naming specific elements with ratings that may wane over time.
+GreenEnergyGeneration (Enum GreenEnergyGeneration): Methods of generating power that are included in the sale or lease.
+GreenIndoorAirQuality (Enum GreenIndoorAirQuality): Indoor air quality measures without naming specific elements with ratings that may wane over time.
+GreenLocation (Enum GreenLocation): Efficiencies involved with the property's location such as walkability or transportation proximity.
+GreenSustainability (Enum GreenSustainability): Sustainable elements used in the construction of the structure.
+GreenVerificationYN (Boolean): Indicates whether or not there is a green verification or certification on the property being sold.
+GreenWaterConservation (Enum GreenWaterConservation): General water-conserving attributes of the property such as landscaping or reclamation.
+GrossIncome (Decimal 14.2): The actual current income from rent and all other revenue-generating sources.
+GrossScheduledIncome (Decimal 14.2): The maximum amount of annual rent collected if the property were 100% occupied all year and all tenants paid their rent.
+HabitableResidenceYN (Boolean): Does the property include a structure that can be lived in.
+Heating (Enum Heating): A list describing the heating features of the property.
+HeatingYN (Boolean): The property has heating.
+HighSchool (String 50): The name of the high school having a catchment area that includes the property.
+HighSchoolDistrict (String 50): The name of the high school district having a catchment area that includes the property. When only one school district is used, this field should be used over the Junior or Elementary districts.
+HomeWarrantyYN (Boolean): Is a home warranty included in the sale of the property? Single select.
+HorseAmenities (Enum HorseAmenities): A list of horse amenities on the lot or in the community.
+HorseYN (Boolean): The property is allowed to raise horses.
+HoursDaysOfOperation (Enum HoursDaysOfOperation): Simplified list of the days and hours of operation of the business being sold. i.e. Open 24 Hours or Open 7 Days. For detail use HoursDaysOfOperationDescription.
+HoursDaysOfOperationDescription (String 255): A detailed description of the hours and days the business being sold is open for business.
+HumanModifiedYN (Boolean): No description provided in source.
+
+==========================================================================
+FIELDS: I-L (Inclusions, Insurance, Internet display, Irrigation, Labor, Land Lease, Latitude, Laundry, Lease, Levels, License)
+==========================================================================
+
+Inclusions (String 1024): Portable elements of the property that will be included in the sale.
+IncomeIncludes (Enum IncomeIncludes): Income sources included in GrossScheduledIncome and GrossIncome. i.e. Laundry, Parking, Recreation, Storage.
+InsuranceExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+InteriorFeatures (Enum InteriorOrRoomFeatures): Features or description of the interior of the property included in the sale/lease.
+InternetAddressDisplayYN (Boolean): States the seller has allowed the listing address to be displayed on Internet sites.
+InternetAutomatedValuationDisplayYN (Boolean): States the seller allows the listing to be displayed with an AVM (automated valuation) on Internet sites.
+InternetConsumerCommentYN (Boolean): States the seller allows a comment or blog system to be attached to the listing on Internet sites.
+InternetEntireListingDisplayYN (Boolean): States the seller has allowed the listing to be displayed on Internet sites.
+IrrigationSource (Enum IrrigationSource): The source from which the property receives its water for irrigation.
+IrrigationWaterRightsAcres (Decimal 16.4): The number of acres allowed under the property's water rights.
+IrrigationWaterRightsYN (Boolean): Does the property include water rights for irrigation?
+LaborInformation (Enum LaborInformation): Labor laws applicable to the business being sold. i.e. Union, Non-Union, Employee License Required.
+LandLeaseAmount (Decimal 14.2): When the land is not included in the sale but is leased, the amount of the lease. This is the Space Rent for mobile homes in a park.
+LandLeaseAmountFrequency (Enum FeeFrequency): When the land is leased, the frequency the Land Lease Fee is paid.
+LandLeaseExpirationDate (DateTime): When the land is leased, the expiration date of the land lease.
+LandLeaseYN (Boolean): The land is not included in the sale and a lease exists.
+Latitude (Decimal 12.8): The geographic latitude of some reference point on the property, in degrees and decimal parts. Positive numbers must not include the plus symbol.
+LaundryFeatures (Enum LaundryFeatures): Features and locations where the laundry is located. i.e. Gas Dryer Hookup, In Kitchen, In Garage.
+LeasableArea (Decimal 14.2): The area that may be leased within the commercial property.
+LeasableAreaUnits (Enum AreaUnits): Unit of measurement for the area.
+LeaseAmount (Decimal 14.2): The amount of any lease the business pays for its current location.
+LeaseAmountFrequency (Enum FeeFrequency): The frequency the LeaseAmount is paid. Monthly, weekly, annual, etc.
+LeaseAssignableYN (Boolean): Can the lease at the business's current location be assigned to another party.
+LeaseConsideredYN (Boolean): Will the seller consider leasing the property instead of selling? Single select.
+LeaseExpiration (DateTime): The expiration date of the lease for the business's current location.
+LeaseRenewalCompensation (Enum LeaseRenewalCompensation): Compensations other than the original Selling Office Compensation. i.e. Compensation Paid on Renewal, Compensation Paid on Tenant Purchase, No Renewal Commission, Call Listing Office.
+LeaseRenewalOptionYN (Boolean): Is there an option to renew the lease at the business's current location.
+LeaseTerm (Enum LeaseTerm): Length of the lease. i.e. Weekly, Month to Month, 6 Month Lease, 12 Month Lease, 24 Month Lease.
+Levels (Enum Levels): The number of levels in the property being sold. For example, One Level, Two Levels, Three or More Levels, Multi/Split, Loft. A discrete horizontal plane of interior living space (excluding basements).
+License1 (String 25): License number of the mobile or manufactured home (also known as the Department of Housing label/insignia number). For the first or only unit/section use License 1 over License 2 or 3.
+License2 (String 25): License number of the mobile or manufactured home. For two units/sections use License 1 and 2 over License 3.
+License3 (String 25): License number of the mobile or manufactured home. For multiple units/sections, third license number.
+LicensesExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+
+==========================================================================
+FIELDS: L - LISTING AGENT, LISTING, LISTING OFFICE, LIST PRICE
+==========================================================================
+
+ListAgentAOR (Enum AOR): The Listing Agent's Board or Association of REALTORS.
+ListAgentDesignation (Enum ListAgentDesignation): Designations and certifications acknowledging experience and expertise, awarded by NAR and affiliated groups.
+ListAgentDirectPhone (String 16): Listing agent direct phone. Standard phone format.
+ListAgentEmail (String 80): The email address of the Listing Agent.
+ListAgentFax (String 16): Listing agent fax. Standard phone format.
+ListAgentFirstName (String 50): The first name of the listing agent.
+ListAgentFullName (String 150): The full name of the listing agent (First Middle Last).
+ListAgentHomePhone (String 16): Listing agent home phone. Standard phone format.
+ListAgentKey (String 20): A system unique identifier. In aggregation systems, the ListAgentKey is the system unique identifier from the system the record was retrieved from. May be identical to the related xxxId. Foreign key relating to the Member resource's MemberKey.
+ListAgentKeyNumeric (Int32 4): No description provided in source.
+ListAgentLastName (String 50): The last name of the listing agent.
+ListAgentMiddleName (String 50): The middle name of the listing agent.
+ListAgentMlsId (String 25): The local, well-known identifier for the member. May not be unique in aggregation systems; should be the identifier from the original system.
+ListAgentMobilePhone (String 16): Listing agent mobile phone. Standard phone format.
+ListAgentNamePrefix (String 10): Prefix to the name (e.g. Dr., Mr., Ms.).
+ListAgentNameSuffix (String 10): Suffix to the ListAgentLastName (e.g. Esq., Jr., III).
+ListAgentNationalAssociationId (String 30): The national association ID of the listing agent (e.g., the NRDS number in the U.S.).
+ListAgentNickname (String 100): No description provided in source.
+ListAgentOfficePhone (String 16): Listing agent office phone. Standard phone format.
+ListAgentOfficePhoneExt (String 10): The extension of the given phone number (if applicable).
+ListAgentPager (String 16): Listing agent pager. Standard phone format.
+ListAgentPreferredPhone (String 16): Listing agent preferred phone. Standard phone format.
+ListAgentPreferredPhoneExt (String 10): The extension of the given phone number (if applicable).
+ListAgentStateLicense (String 50): The license of the listing agent. Separate multiple licenses with a comma and space.
+ListAgentTollFreePhone (String 16): Listing agent toll-free phone. Standard phone format.
+ListAgentURL (String 8000): The website URI of the listing agent.
+ListAgentVoiceMail (String 16): Listing agent voicemail. Standard phone format.
+ListAgentVoiceMailExt (String 10): The extension of the given phone number (if applicable).
+ListAOR (Enum AOR): The responsible Board or Association of REALTORS for this listing.
+ListingAgreement (Enum ListingAgreement): The nature of the agreement between the seller and the listing agent. Examples: Exclusive Agency, Open Listing.
+ListingContractDate (DateTime): The effective date of the agreement between the seller and the seller's broker. Date entered by the agent reflecting when the change occurred contractually, not a system timestamp.
+ListingId (String 255) [InKey]: The well-known identifier for the listing. May be identical to the ListingKey, but ListingId is intended to be the value used by a human to retrieve information about a specific listing. In a multiple-originating or merged system, this value may not be unique and may require the provider system to create a synthetic unique value.
+ListingKey (String 20) [Key, primary key]: A unique identifier for this record from the immediate source. A string that can include a URI or other forms. This is the local key of the system. When records are received from other systems, a local key is commonly applied. To convey the original keys from the source or originating systems, see SourceSystemKey and OriginatingSystemKey.
+ListingKeyNumeric (Int64 10): No description provided in source.
+ListingService (Enum ListingService): The type or level of service the listing member provides to the selling home owner. Typically a single selection. Examples: Full Service, Limited Service, Entry Only.
+ListingTerms (Enum ListingTerms): Terms of the listing such as Lien Release, Subject to Court Approval or Owner Will Carry. May also describe acceptable financing terms, i.e. cash, assumable, FHA loan.
+ListingURL (String 8000): A link to the specific listing on a brokerage website, agent website or other public-facing source.
+ListingURLDescription (Enum ListingURLDescription): Where the listing URL resides (i.e., Brokerage Website, Agent Website).
+ListOfficeAOR (Enum AOR): The Listing Office's Board or Association of REALTORS.
+ListOfficeEmail (String 80): The email address of the Listing Office.
+ListOfficeFax (String 16): Listing office fax. Standard phone format.
+ListOfficeKey (String 20): A system unique identifier (see ListAgentKey). Foreign key relating to the Office resource's OfficeKey.
+ListOfficeKeyNumeric (Int32 4): No description provided in source.
+ListOfficeMlsId (String 25): The local, well-known identifier. May not be unique in aggregation systems.
+ListOfficeName (String 255): The legal name of the brokerage representing the seller.
+ListOfficeNationalAssociationId (String 30): The national association ID of the listing office (e.g., the NRDS number in the U.S.).
+ListOfficePhone (String 16): Listing office phone. Standard phone format.
+ListOfficePhoneExt (String 10): The extension of the given phone number (if applicable).
+ListOfficeURL (String 8000): The website URI for the listing office.
+ListPrice (Decimal 14.2): The current price of the property as determined by the seller and the seller's broker. For auctions this is the minimum or reserve price.
+ListPriceLow (Decimal 14.2): The lower price used for Value Range Pricing. The ListPrice must be greater than or equal to ListPriceLow.
+ListTeamKey (String 255): A system unique identifier (see ListAgentKey). Foreign key relating to the Teams resource's TeamKey.
+ListTeamKeyNumeric (Int32 4): No description provided in source.
+ListTeamName (String 50): The name of the team representing the seller.
+
+==========================================================================
+FIELDS: L-M (Living Area, Lock Box, Longitude, Lot Size, Main Level, Major Change, Map, MLS Area/Status, Mobile, Modification)
+==========================================================================
+
+LivingArea (Decimal 14.2): The total livable area within the structure.
+LivingAreaSource (Enum AreaSource): The source of the measurements. i.e. Agent, Assessor, Estimate.
+LivingAreaUnits (Enum AreaUnits): Unit of measurement for the area. i.e. Square Feet, Square Meters, Acres.
+LockBoxLocation (String 255): A description of the location of the lock box.
+LockBoxSerialNumber (String 25): The serial number of the lockbox placed on the property.
+LockBoxType (Enum LockBoxType): A description of the type of lock box.
+Longitude (Decimal 12.8): The geographic longitude of some reference point on the property, in degrees and decimal parts. Positive numbers must not include the plus symbol.
+LotDimensionsSource (Enum LotDimensionsSource): The source of the measurements. i.e. Agent, Assessor, Estimate.
+LotFeatures (Enum LotFeatures): Features or description of the lot included in the sale/lease.
+LotSizeAcres (Decimal 16.4): The total acres of the lot. Related to LotSizeArea and LotSizeUnits and must be in sync with them. LotSizeSource also applies.
+LotSizeArea (Decimal 16.4): The total area of the lot. See LotSizeUnits for the unit of measurement.
+LotSizeDimensions (String 150): The dimensions of the lot, minimally length and width (i.e. 250 x 180) or a measurement of all sides of the polygon representing the property lines (i.e. 30 x 50 x 120 x 60 x 22).
+LotSizeSource (Enum LotSizeSource): The source of the measurements. i.e. Agent, Assessor, Estimate.
+LotSizeSquareFeet (Decimal 14.2): The total square footage of the lot. Related to LotSizeArea and LotSizeUnits and must be in sync with them. LotSizeSource also applies.
+LotSizeUnits (Enum LotSizeUnits): Unit of measurement for the area. i.e. Square Feet, Square Meters, Acres.
+MainLevelBathrooms (Int32 4): The number of bathrooms located on the main or entry level of the property.
+MainLevelBedrooms (Int32 4): The number of bedrooms located on the main or entry level of the property.
+MaintenanceExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+MajorChangeTimestamp (DateTimeOffset): Timestamp of the last major change on the listing (see also MajorChangeType).
+MajorChangeType (Enum ChangeType): Description of the last major change on the listing, i.e. "price reduction", "back on market". May be used on a summary view of listing results to quickly identify listings with recent major changes.
+Make (String 50): Make of the mobile or manufactured home.
+ManagerExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations. For an individual manager. Use ProfessionalManagementExpense for a management company.
+MapCoordinate (String 25): A map coordinate for the property, as determined by local custom. Not necessarily the same as the geographic coordinate; may depend on the coordinate system of the mapping service customarily used by the listing service.
+MapCoordinateSource (String 25): Name of the map or map book publisher.
+MapURL (String 8000): URI to a map of the property.
+MiddleOrJuniorSchool (String 50): The name of the junior or middle school having a catchment area that includes the property.
+MiddleOrJuniorSchoolDistrict (String 50): The name of the junior or middle school district having a catchment area that includes the property.
+MLSAreaMajor (String 50): The major marketing area name, as defined by the MLS or other non-governmental organization. If there is only one MLS Area in use, it must be the MLSAreaMajor.
+MLSAreaMinor (String 50): The minor/sub marketing area name, as defined by the MLS or other non-governmental organization.
+MlsStatus (Enum MlsStatus): Local or regional status that is well known by business users. Each MlsStatus must map to a single StandardStatus. Multiple MlsStatus values may map to a single StandardStatus.
+MobileDimUnits (Enum LinearUnits): Unit of linear measurement (feet, meters, yards, kilometers, miles).
+MobileHomeRemainsYN (Boolean): Is the mobile home to remain and be included in the sale of the property.
+MobileLength (Int32 4): Length of the mobile/manufactured home.
+MobileWidth (Int32 4): Width of the mobile/manufactured home.
+Model (String 50): Model of the mobile or manufactured home.
+ModificationTimestamp (DateTimeOffset) [InKey]: The transactional timestamp automatically recorded by the MLS system representing the date/time the listing was last modified.
+
+==========================================================================
+FIELDS: N-O (Net Operating Income, New Construction, Number of, Occupant, Off/On Market, Original, Originating System)
+==========================================================================
+
+NetOperatingIncome (Decimal 14.2): Revenue from a property after operating expenses have been deducted, but before deducting income taxes and financing expenses (interest and principal payments). Gross Income minus Operating Expenses equals NOI.
+NewConstructionYN (Boolean): Is the property newly constructed and not previously occupied?
+NewTaxesExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+NumberOfBuildings (Int32 4): Total number of separate buildings included in the income property.
+NumberOfFullTimeEmployees (Int32 4): The current number of individuals employed by the business on a full-time basis.
+NumberOfLots (Int32 4): Total number of lots on the property or included in the sale. Land properties are often sold with multiple lots; not all lots have separate Parcel IDs.
+NumberOfPads (Int32 4): The number of pads or spaces in the mobile home park.
+NumberOfPartTimeEmployees (Int32 4): The current number of individuals employed by the business on a part-time basis.
+NumberOfSeparateElectricMeters (Int32 4): Total number of separate electric meters on the property.
+NumberOfSeparateGasMeters (Int32 4): Total number of separate gas meters on the property.
+NumberOfSeparateWaterMeters (Int32 4): Total number of separate water meters on the property.
+NumberOfUnitsInCommunity (Int32 4): The total number of units in the building, complex or community. Not the number of units being sold, but the size of the community in which the dwelling being sold is located.
+NumberOfUnitsLeased (Int32 4): Total number of units currently under a lease agreement.
+NumberOfUnitsMoMo (Int32 4): The total number of units leasable month to month.
+NumberOfUnitsTotal (Int32 4): Total number of units included in the income property, occupied or unoccupied.
+NumberOfUnitsVacant (Int32 4): The number of units currently vacant.
+OccupantName (String 50): Name of the current occupant, if any, of the property being sold.
+OccupantPhone (String 16): Occupant phone. Standard phone format.
+OccupantType (Enum OccupantType): The type of occupant, i.e. Owner, Tenant, Vacant.
+OffMarketDate (DateTime): The date the listing was taken off market. Where possible, reflects the date entered by the agent for when the change occurred contractually, not a system timestamp.
+OffMarketTimestamp (DateTimeOffset): The transactional timestamp automatically recorded by the MLS representing the most recent date/time the listing's status was set to an off-market status (not Active or Backup).
+OnMarketDate (DateTime): The date the listing was placed on market. Where possible, reflects the date entered by the agent for when the change occurred contractually, not a system timestamp.
+OnMarketTimestamp (DateTimeOffset): The transactional timestamp automatically recorded by the MLS representing the most recent date/time the listing's status was set to Active or Backup. Also includes initial input of the listing to Active/Backup or from a draft or approval status to Active/Backup.
+OpenHouseModificationTimestamp (DateTimeOffset): No description provided in source.
+OpenParkingSpaces (Decimal 14.2): The number of open or uncovered parking spaces included in the sale.
+OpenParkingYN (Boolean): Flag indicating that any parking spaces associated with the property are not covered by a roof.
+OperatingExpense (Decimal 14.2): The costs associated with the operation and maintenance of an income-producing property.
+OperatingExpenseIncludes (Enum OperatingExpenseIncludes): When individual expense fields are not used and only a total is entered, the expenses included in the OperatingExpense field.
+OriginalEntryTimestamp (DateTimeOffset): The transactional timestamp automatically recorded by the MLS system representing the date/time the listing was entered and made visible to members of the MLS.
+OriginalListPrice (Decimal 14.2): The original price of the property on the initial agreement between the seller and the seller's broker.
+
+--- Originating system fields ---
+
+OriginatingSystemBuyerAgentMemberKey (String 255): No description provided in source.
+OriginatingSystemBuyerOfficeKey (String 255): No description provided in source.
+OriginatingSystemBuyerTeamKey (String 50): No description provided in source.
+OriginatingSystemCoBuyerAgentMemberKey (String 255): No description provided in source.
+OriginatingSystemCoBuyerOfficeKey (String 255): No description provided in source.
+OriginatingSystemCoListAgent2MemberKey (String 255): No description provided in source.
+OriginatingSystemCoListAgent3MemberKey (String 255): No description provided in source.
+OriginatingSystemCoListAgentMemberKey (String 255): No description provided in source.
+OriginatingSystemCoListOffice2Key (String 50): No description provided in source.
+OriginatingSystemCoListOfficeKey (String 255): No description provided in source.
+OriginatingSystemID (String 25): The RESO OUID's OrganizationUniqueId of the Originating record provider. The Originating system is the system with authoritative control over the record. For example, the name of the MLS where the listing was input. If the Source System is not the authoritative system, see the Originating System fields.
+OriginatingSystemKey (String 255): The system key (unique record identifier) from the Originating system, i.e. the system with authoritative control over the record, for example the MLS where the listing was input. The Source System (how you received the record) may not be the Originating System. See SourceSystemKey.
+OriginatingSystemListAgentMemberKey (String 255): No description provided in source.
+OriginatingSystemListOfficeKey (String 255): No description provided in source.
+OriginatingSystemListTeamKey (String 50): No description provided in source.
+OriginatingSystemModificationTimestamp (DateTimeOffset): No description provided in source.
+OriginatingSystemName (String 255): The name of the Originating record provider. Most commonly the name of the MLS, the place where the listing is originally input by the member. The legal name of the company.
+OriginatingSystemSubName (String 255): No description provided in source.
+
+--- Other O fields ---
+
+OtherEquipment (Enum OtherEquipment): Other equipment that will be included in the sale of the property.
+OtherExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+OtherParking (String 1024): Other types of parking available to, or part of, the property.
+OtherStructures (Enum OtherStructures): Structures other than the main dwelling. For example, Guest House, Barn, Shed.
+OwnerName (String 50): Name of the owner of the property being sold.
+OwnerName2 (String 100): No description provided in source.
+OwnerPays (Enum OwnerPays): Expenses for the property paid for by the owner as opposed to the tenant (e.g. Water, Trash, Electric).
+OwnerPhone (String 16): Owner phone. Standard phone format.
+Ownership (String 1024): A text description of the manner in which title to a property is held. Trust, Corporation, Joint Tenant, Individual.
+OwnershipType (Enum OwnershipType): Current type of ownership of the business being sold. i.e. Corporation, LLC, Sole Proprietor, Partnership.
+
+==========================================================================
+FIELDS: P (Parcel, Parking, Pending, Photos, Pool, Postal, Price, Property, Public, Purchase)
+==========================================================================
+
+ParcelNumber (String 50): A number used to uniquely identify a parcel or lot. Typically issued by the county or county assessor. The AP number format varies by county. It is recommended that parcel numbers be transmitted without dashes or hyphens.
+ParkingFeatures (Enum ParkingFeatures): Features or description of the parking included in the sale/lease.
+ParkingTotal (Decimal 14.2): The total number of parking spaces included in the sale.
+ParkManagerName (String 50): Name of the manager of the mobile home park.
+ParkManagerPhone (String 16): Park manager phone. Standard phone format.
+ParkName (String 50): Name of the mobile home park or corporate/commercial park.
+PastureArea (Decimal 14.2): Measurement or percentage of the property that has been allocated as pasture or grazing area.
+PatioAndPorchFeatures (Enum PatioAndPorchFeatures): Features or description of the patio or porch included in the sale/lease.
+PendingTimestamp (DateTimeOffset): The transactional timestamp automatically recorded by the MLS system representing the most recent date/time the listing's status was set to Pending.
+Permission (Enum Permission): No description provided in source.
+PermissionPrivate (String 8000): No description provided in source.
+PestControlExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+PetDeposit (Decimal 14.2): No description provided in source.
+PetsAllowed (Enum PetsAllowed): Are pets allowed at the property being leased? Yes, no, and more detailed restrictions/allowances.
+PhotosChangeTimestamp (DateTimeOffset) [InKey]: System-generated timestamp of when the last update or change to the photos for this listing was made.
+PhotosCount (Int32 4) [InKey]: The total number of pictures or photos included with the listing.
+PoolExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+PoolFeatures (Enum PoolFeatures): Features or description of the pool included in the sale/lease.
+PoolPrivateYN (Boolean): The property has a privately owned pool that is included in the sale/lease.
+Possession (Enum Possession): Defines when possession will occur. i.e. COE (close of escrow), COE+1.
+PossibleUse (Enum CurrentOrPossibleUse): The type(s) of possible or best uses of the property. i.e. Primary, Vacation, Investment, Rental, Retirement.
+PostalCity (String 50): The official city per the USPS. May be different from the "City".
+PostalCode (String 10) [InKey]: The postal code portion of a street or mailing address.
+PostalCodePlus4 (String 4): The postal code +4 portion of a street or mailing address.
+PowerProductionType (Enum PowerProductionType): The types of power production system(s) available on the property. PV Solar is the only type currently justified in multiple markets. Possible future additions: Wind, Geothermal, Thin Film Solar.
+PowerProductionYN (Boolean): Indicates whether or not there is a power production system on the property being sold.
+PreviousListPrice (Decimal 14.2): The most recent previous ListPrice of the listing.
+PriceChangeTimestamp (DateTimeOffset): The transactional timestamp automatically recorded by the MLS system representing the date/time the listing's price was last changed.
+PrivateOfficeRemarks (String 4000): A remarks field that is only visible to members of the same offices as the listing agent.
+PrivateRemarks (String 4000): Remarks that may contain security or proprietary information and should be restricted from public view.
+ProfessionalManagementExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations. For a management company. Use ManagerExpense for an individual manager.
+PropertyAttachedYN (Boolean): Flag indicating the primary structure is attached to another structure not included in the sale, i.e. one unit of a duplex. May be T/F, Y/N or a list of attached or detached; may be null. In some systems this information is part of PropertySubType.
+PropertyCondition (Enum PropertyCondition): A list describing the condition of the property and any structures included in the sale.
+PropertySubType (Enum PropertySubType): Sub types of Residential, Residential Lease, Manufactured in Park, Commercial and Business Opportunity listings. e.g. Single Family Residence, Condominium, Manufactured on Land, Townhouse, Multi Family, Office, Retail.
+PropertySubTypeAdditional (Enum PropertySubTypeAdditional): No description provided in source.
+PropertyType (Enum PropertyType): Types of properties such as Residential, Lease, Income, Land, Mobile, Commercial Sale.
+PublicRemarks (String 4000): Text remarks that may be displayed to the public. In an MLS, the field where information is entered for the public, intended to be visible online. Typically describes selling points of the building and/or land for sale. Generally excludes information about entry to the property, the seller and/or tenant, and listing member contact information. Local rules determine content.
+PublicSurveyRange (String 20): Identifies the Range per the Public Land Survey System (PLSS).
+PublicSurveySection (String 20): Identifies the Section per the Public Land Survey System (PLSS).
+PublicSurveyTownship (String 20): Identifies the Township per the Public Land Survey System (PLSS).
+PurchaseContractDate (DateTime): With for-sale listings, the date an offer was accepted and the listing was no longer on market. Date entered by the agent reflecting when the change occurred contractually, not a system timestamp. With lease listings this may represent a meeting of the minds to lease, with some contractual requirements still to be fulfilled, such as contract signing or receipt of the deposit.
+
+==========================================================================
+FIELDS: R-S (Range, Rent, Road, Roof, Rooms, Sale, Security, Sewer, Showing, Source System, Special, Standard Status, Status, Stories, Street, Structure, Subdivision, Syndication)
+==========================================================================
+
+RangeArea (Decimal 14.2): Measurement or percentage of the property that has been allocated as range.
+RentControlYN (Boolean): Is the property in a rent control area?
+RentIncludes (Enum RentIncludes): Services or items that the tenant is not responsible to pay.
+RoadFrontageType (Enum RoadFrontageType): Types of road frontage. i.e. Freeway frontage, No Road Frontage. An important factor in determining value and appropriateness for intended use.
+RoadResponsibility (Enum RoadResponsibility): The person or entity responsible for road maintenance (e.g., City, County, Private).
+RoadSurfaceType (Enum RoadSurfaceType): Types of surface of the road to access the property. An important factor in determining value and appropriateness for intended use.
+Roof (Enum Roof): The type or style of roof. For example Spanish Tile, Composite, Shake.
+RoomsTotal (Int32 4): The number of rooms in the dwelling.
+RoomType (Enum RoomType): Possible room types (i.e., bedroom, bathroom, living room, workshop). Each selected is expected to appear as the type in the related room fields in a flattened implementation (RETS 1.x only). A relational implementation omits the type from the field name and uses RoomType for a vertical representation. Garage or basement should not be added as a room type; these are represented by ParkingFeatures and Basement.
+RVParkingDimensions (String 50): The dimensions of the RV parking area, minimally length and width (i.e. 25 x 18) or a measurement of all sides of the polygon (i.e. 33 x 15 x 12 x 60).
+SaleOrLeaseIndicator (Enum SaleOrLeaseIndicator): No description provided in source.
+SeatingCapacity (Int32 4): The seating capacity of the business being sold.
+SecurityDeposit (Decimal 14.2): No description provided in source.
+SecurityFeatures (Enum SecurityFeatures): Security features included in the sale/lease.
+SeniorCommunityYN (Boolean): The community is a senior community.
+SerialU (String 25): Serial number of the mobile or manufactured home. For the first or only unit/section use Serial U over Serial X or Serial XX.
+SerialX (String 25): Serial number of the mobile or manufactured home. For two units/sections, Serial U first, Serial X second, over Serial XX.
+SerialXX (String 25): Serial number of the mobile or manufactured home. For two units/sections, Serial U first, Serial X second, over Serial XX.
+Sewer (Enum Sewer): The sewer or septic features of the property.
+ShowingAdvanceNotice (Int32 4): The hours of advance notice required to schedule a showing.
+ShowingAttendedYN (Boolean): Does this home require an attended showing? Yes means a licensed agent representing the seller must be present during showing.
+ShowingContactName (String 40): The name of the contact for the showing of the listed property.
+ShowingContactPhone (String 16): A telephone number that should be called to arrange showing the property.
+ShowingContactPhoneExt (String 10): The extension of the given phone number (if applicable).
+ShowingContactType (Enum ShowingContactType): The type of contact for the showing. i.e. Agent, Broker, Seller.
+ShowingDays (Enum ShowingDays): The days of the week that the property is available for showing. i.e. Sundays, Mondays, etc.
+ShowingEndTime (DateTimeOffset): From the days selected in ShowingDays, the end time that the property is available for showing.
+ShowingInstructions (String 4000): Remarks detailing the seller's instructions for showing the property. May include contact information, showing times, notice required. Privileged; not for public viewing.
+ShowingRequirements (Enum ShowingRequirements): Types of notice required to see the home. i.e. Appointment Required, Courtesy Call Only, Go Direct.
+ShowingStartTime (DateTimeOffset): From the days selected in ShowingDays, the start time that the property is available for showing.
+SignOnPropertyYN (Boolean): Is there a sign on the property.
+Skirt (Enum Skirt): Types of mobile home skirting.
+SourceSystemID (String 25): The RESO OUID's OrganizationUniqueId of the Source record provider, i.e. the system from which the record was directly received. If the source system was not where the record originated, see the Originating System fields.
+SourceSystemKey (String 255): The system key (unique record identifier) from the Source System, the system from which the record was directly received. If the Source System is not the authoritative system, see the Originating System fields.
+SourceSystemName (String 255): The name of the immediate record provider, the system from which the record was directly received. The legal name of the company.
+SpaFeatures (Enum SpaFeatures): Features or description of the spa included in the sale/lease.
+SpaYN (Boolean): The property has a spa.
+SpecialLicenses (Enum SpecialLicenses): Special licenses required/used by the business being sold. i.e. Beer/Wine, Class H, Professional, Gambling, None.
+SpecialListingConditions (Enum SpecialListingConditions): The type of sale at the time of listing. i.e. Standard, REO, Short Sale, Probate, Auction, NOD.
+StandardStatus (Enum StandardStatus) [InKey]: The status of the listing as it reflects the state of the contract between the listing agent and seller or an agreement with a buyer. Values: Active, Active Under Contract, Canceled, Closed, Expired, Pending, Withdrawn. Single select field.
+StartShowingDate (DateTime): The date the listing agent/broker expects to start showing the property.
+StateOrProvince (Enum StateOrProvince): The accepted postal abbreviation for the state or province.
+StateRegion (String 150): A sub-section or area of a defined state or province. Examples: the Keys in FL, Hudson Valley in NY.
+StatusChangeTimestamp (DateTimeOffset): The transactional timestamp automatically recorded by the MLS system representing the date/time the listing's status was last changed.
+Stories (Int32 4): The number of floors in the property being sold.
+StoriesTotal (Int32 4): The total number of floors in the building. For multi-dwelling structures, this is the entire structure and not the individual dwelling being sold.
+StreetAdditionalInfo (String 50): Information other than a prefix or suffix for the street portion of a postal address.
+StreetDirPrefix (Enum StreetDirection): The direction indicator that precedes the listed property's street name.
+StreetDirSuffix (Enum StreetDirection): The direction indicator that follows a listed property's street address.
+StreetName (String 50): The street name portion of a listed property's street address.
+StreetNumber (String 25): The street number portion of a listed property's street address. May contain non-numeric characters, extensions and modifiers such as "1/2" or "-B". Should not include prefixes, directions or suffixes.
+StreetNumberNumeric (Int32 4): The integer portion of the street number.
+StreetSuffix (Enum StreetSuffix): The suffix portion of a listed property's street address.
+StreetSuffixModifier (String 25): Allows the member to enter a unique street suffix not found in the pick list, or to extend or prefix the suffix.
+StructureType (Enum StructureType): The type of structure the property encompasses. For example, House or Cabin are the overall structure and typically sold or leased as a whole. Multi Family and Docks may be sold in whole but are often sold or leased by unit/slip. This is the type of structure as opposed to style (see ArchitecturalStyle).
+SubAgencyCompensation (String 25): The total commission to be paid to the Sub Agency, expressed as either a percentage or a constant currency amount.
+SubAgencyCompensationType (Enum CompensationType): Types to clarify the value in SubAgencyCompensation. For example $, % or some other clarification.
+SubdivisionName (String 50): A neighborhood, community, complex or builder tract.
+SuppliesExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+SyndicateTo (Enum SyndicateTo): When permitted by the broker, the options chosen by the agent on behalf of the seller for where they would like their listings syndicated. i.e. Zillow, Trulia, Homes.com.
+SyndicationRemarks (String 4000): A separate "Public Remarks" for syndication purposes, hosted by some MLSs. Defaults to the Public Remarks but upon broker decision may be modified to include contact and other information denied by IDX rules but allowed under local and national regulations.
+
+==========================================================================
+FIELDS: T (Tax, Tenant, Topography, Total, Transaction, Trash)
+==========================================================================
+
+TaxAnnualAmount (Decimal 14.2): The annual property tax amount as of the last assessment made by the taxing authority.
+TaxAssessedValue (Int32 4): The property value as of the last assessment made by the taxing authority.
+TaxBlock (String 25): A type of legal description for land in developed areas where streets or other rights-of-way delineate large parcels divided into lots. Example: "Lot 12 of Block 45 of Tract 3002 of the City of San Dunes, Desert County." References an official plat filed with the clerk or recorder.
+TaxBookNumber (String 25): Some parcel identification systems use a county identifier, a tax book number, a tax map number and a parcel identification number.
+TaxLegalDescription (String 6000): A legal description for land in developed areas (see TaxBlock for the Lot/Block/Tract example). The text is also an index into the property as described by the County Recorder.
+TaxLot (String 25): A type of legal description for land in developed areas (see TaxBlock for the Lot/Block/Tract example).
+TaxMapNumber (String 25): Some parcel identification systems use a county identifier, a tax book number, a tax map number and a parcel identification number.
+TaxOtherAnnualAssessmentAmount (Decimal 14.2): Any other annual taxes, not including the tax reported in the TaxAmount field, as of the last assessment made by the taxing authority.
+TaxParcelLetter (String 25): Some parcel identification systems use a county identifier, a tax book number, a tax map number and a parcel identification number.
+TaxStatusCurrent (Enum TaxStatusCurrent): The current tax status of the mobile home in cases where the land or space is included in the sale.
+TaxTract (String 25): A type of legal description for land in developed areas (see TaxBlock for the Lot/Block/Tract example).
+TaxYear (Int32 4): The year in which the last assessment of the property value/tax was made.
+TenantPays (Enum TenantPays): Services or items that the tenant is responsible to pay.
+Topography (String 768): The state of the surface of the land included with the property. i.e. flat, rolling.
+TotalActualRent (Decimal 14.2): Total actual rent currently being collected from tenants of the income property.
+TotalDocumentsCount (Int32 4): No description provided in source.
+TotalPhotosCount (Int32 4): No description provided in source.
+Township (String 50): A subdivision of the county.
+TransactionBrokerCompensation (String 25): The total commission to be paid to the transaction facilitator, expressed as either a percentage or a constant currency amount.
+TransactionBrokerCompensationType (Enum CompensationType): Types to clarify the value in TransactionBrokerCompensation. For example $, % or some other clarification.
+TrashExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+
+==========================================================================
+FIELDS: U-Z (Unit, Universal Property ID, Unparsed Address, Utilities, Vacancy, Video, View, Virtual Tour, Walk Score, Water, Window, Withdrawn, Wooded, X_, Year, Zoning)
+==========================================================================
+
+UnitNumber (String 25): The number or portion of a larger building or complex. Should appear following the street suffix or, if it exists, the street suffix direction, in the street address. Examples: "APT G", "55".
+UnitsFurnished (Enum UnitsFurnished): Are the units furnished? i.e. All Units, Varies By Unit, None.
+UnitTypeType (Enum UnitTypeType): Possible unit types (i.e. 1 Bedroom, 2 Bedroom, 3 Bedroom, Studio, Loft). Each selected item is expected to appear as the type in the related UnitType fields in a flattened implementation (RETS 1.x only). A relational implementation omits the type from the field name and uses UnitTypeType for a vertical representation.
+UniversalPropertyId (String 128): The Universal Property Identifier (UPI), a unique identifier for all real property in the US and Canada, based on country and local identification methods and limited to real property. For shares of real property, units and other granular cases, use UniversalPropertySubId.
+UniversalPropertySubId (String 128): The Universal Property Sub Identifier (UPSI), a unique identifier for all subsets or shares of real property in the US and Canada, such as Stock Cooperatives, Community Apartment, Units for Rent. Based on country and local identification methods like the UPI. For complete real property use UniversalPropertyId.
+UnparsedAddress (String 255): A text representation of the address with the full civic location as a single entity. May optionally include any of City, StateOrProvince, PostalCode and Country.
+Utilities (Enum Utilities): The utilities for the property being sold/leased.
+UtilitiesExpense (Decimal 14.2): No description provided in source.
+VacancyAllowance (Int32 4): An estimate of the amount of rent that may be foregone because of unoccupied units.
+VacancyAllowanceRate (Decimal 5.2): An estimate of the percent of rent that may be foregone because of unoccupied units.
+Vegetation (Enum Vegetation): The type(s) of vegetation on the property. Not for farm crops, but residential-type vegetation.
+VideosChangeTimestamp (DateTimeOffset): System-generated timestamp of when the last update or change to the videos for this listing was made.
+VideosCount (Int32 4): The total number of videos or virtual tours included with the listing.
+View (Enum View): A view as seen from the listed property.
+ViewYN (Boolean): The property has a view.
+VirtualTourURLBranded (String 8000): The URL for a branded virtual tour of the property.
+VirtualTourURLBranded2 (String 8000): No description provided in source.
+VirtualTourURLBranded3 (String 8000): No description provided in source.
+VirtualTourURLUnbranded (String 8000): The URL for an unbranded virtual tour of the property.
+VirtualTourURLUnbranded2 (String 8000): No description provided in source.
+VirtualTourURLUnbranded3 (String 8000): No description provided in source.
+WalkScore (Int32 4): A walkability index based on the time to walk from a property to nearby essentials such as grocery stores, schools, churches. See www.walkscore.com for more information and requirements for using WalkScore.
+WaterBodyName (String 50): The name, if known, of the body of water on which the property is located (lake, river, ocean, sea, canal).
+WaterfrontFeatures (Enum WaterfrontFeatures): Features of the waterfront on which the property is located.
+WaterfrontYN (Boolean): The property is on the waterfront.
+WaterSewerExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+WaterSource (Enum WaterSource): The source(s) of water for the property.
+WindowFeatures (Enum WindowFeatures): Features or description of the windows included in the sale/lease.
+WithdrawnDate (DateTime): Date the listing was withdrawn from the market. Not when a listing contract was cancelled or closed, but a withdrawal from the market while the contract between the seller and listing agent is still in effect and an offer has not been accepted. Date entered by the agent reflecting when the change occurred contractually, not a system timestamp.
+WoodedArea (Decimal 14.2): Measurement or percentage of the property that is wooded or forest.
+WorkmansCompensationExpense (Decimal 14.2): The annual expense that is not paid directly by the tenant and is included in the Operating Expense calculations.
+X_GeocodeSource (Enum GeocodeSource): No description provided in source.
+X_Location (GeographyPoint): No description provided in source.
+YearBuilt (Int32 4): The year that an occupancy permit is first granted for the house or other local measure of initial habitability of the build. The type definition permits an empty value with an attribute noting that it is an unknown date or that the building is new construction. By convention this is a four-digit year.
+YearBuiltDetails (String 1024): A description of the details behind the year the structure was built.
+YearBuiltEffective (Int32 4): The year a major rebuild/renovation of the structure occurred.
+YearBuiltSource (Enum YearBuiltSource): A list of sources of the year built. i.e. Appraiser, Assessor, Builder, Estimated.
+YearEstablished (Int32 4): The year the business being sold was established.
+YearsCurrentOwner (Int32 4): The number of years the current owner has had possession of the business.
+Zoning (String 25): A division of the city or county into areas of different permissible land uses. Use this field for the short code commonly used. For full textual descriptions use ZoningDescription.
+ZoningDescription (String 255): Descriptions of the zoning of the property (e.g. Agricultural, Residential, Rezone Possible). Zoning codes are often non-descriptive and variant; specific zone codes must be added to the Zoning field.
+
+==========================================================================
+QUICK REFERENCE: FIELDS MOST RELEVANT TO THE REAL ESTATE ANALYTICS COURSE
+==========================================================================
+
+Price fields: ListPrice, OriginalListPrice, PreviousListPrice, ClosePrice, PriceChangeTimestamp.
+Date and lifecycle fields: ListingContractDate, OnMarketDate, PurchaseContractDate, ContingentDate, CloseDate, BackOnMarketDate, OffMarketDate, WithdrawnDate, CancellationDate, ExpirationDate, StatusChangeTimestamp, PendingTimestamp.
+Status fields: StandardStatus (Active, Active Under Contract, Canceled, Closed, Expired, Pending, Withdrawn), MlsStatus (maps to a single StandardStatus), MajorChangeType.
+Market-time fields: DaysOnMarket (DOM), CumulativeDaysOnMarket (CDOM).
+Property size and features: LivingArea, LotSizeSquareFeet, LotSizeAcres, BedroomsTotal, BathroomsTotalInteger, YearBuilt, Stories, GarageSpaces, PoolPrivateYN.
+Property classification: PropertyType, PropertySubType.
+Location fields: UnparsedAddress, City, PostalCode, CountyOrParish, StateOrProvince, Latitude, Longitude, MLSAreaMajor, MLSAreaMinor, SubdivisionName.
+Agent and office fields: ListAgentFirstName, ListAgentLastName, ListAgentFullName, ListOfficeName, BuyerAgentFirstName, BuyerAgentLastName, BuyerAgentFullName, BuyerOfficeName.
+Financing and concessions: BuyerFinancing, Concessions, ConcessionsAmount.
