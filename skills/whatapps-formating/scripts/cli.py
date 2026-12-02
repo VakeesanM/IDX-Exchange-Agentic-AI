@@ -5,7 +5,7 @@ import sys
 path = sys.argv[1]
 
 with open(path, "r", encoding="utf-8") as f:
-    lisiting = json.load(f)
+    listing = json.load(f)
 
 
 def format_listing(l: dict) -> str:
@@ -17,4 +17,8 @@ def format_listing(l: dict) -> str:
     )
 
 def format_for_whatsapp(data, limit: int = 5) -> str:
-    
+    limit = min(limit, len(data))
+    output = '\n===========================\n'.join([format_listing(data[i]) for i in range(limit)])
+    return output
+
+print(format_for_whatsapp(listing))

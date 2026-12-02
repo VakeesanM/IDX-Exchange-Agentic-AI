@@ -1,8 +1,14 @@
 import sys
 from memory import reset_memory, update_memormy, save_session, load_session
 from parser import parse_property_query
+from dataclasses import asdict
 from database import search_active_listings
 from similarity_search import find_similar_listings
+import json
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+SESSION_FILE = BASE_DIR / "memory/"
 
 memory = load_session()
 action = sys.argv[1].lower()
@@ -57,11 +63,22 @@ else:
 if valid_params:
     limit = sys.argv[2] if len(sys.argv) > 2 else 10
     k = sys.argv[3] if len(sys.argv) > 3 else 5
-    print(limit, k)
-    print(memory)
-    sys.exit()
+
     listings = search_active_listings(memory, 1, limit)
     most_similar = find_similar_listings(memory.query, listings, k)
+
+    listing_loc = SESSION_FILE + 'all_listings.json'
+    similar_loc = SESSION_FILE + 'similar_res.json'
+
+    memory.lastResults = listing_loc
+    with open(listing_loc, 'w') as f:
+        json.dump(asdict(listings), f, indent=2)
+        print(f"All listings are saved at: {listing_loc}")
+    with open(similar_loc, 'w') as f:
+        json.dump(asdict(similar_loc), f, indent=2)
+        print(f"All similar listings are saved at: {similar_loc}")
+
+
 
 
 
