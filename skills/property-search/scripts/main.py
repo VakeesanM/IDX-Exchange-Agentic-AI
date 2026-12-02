@@ -76,7 +76,7 @@ if valid_params:
         print(f"All listings are saved at: {listing_loc}")
     with open(similar_loc, 'w') as f:
         json.dump(asdict(similar_loc), f, indent=2)
-        print(f"All similar listings are saved at: {similar_loc}")
+        print(f"All listings order by cosiane similarity are saved at: {similar_loc}")
 
 
 
