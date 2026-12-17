@@ -135,7 +135,6 @@ Clone both this repository and OpenClaw, then copy the skills into OpenClaw's sk
 ```bash
 git clone https://github.com/openclaw/openclaw.git
 git clone https://github.com/VakeesanM/IDX-Exchange-Agentic-AI.git
-
 cp -r IDX-Exchange-Agentic-AI/skills/. openclaw/skills/
 
 cd IDX-Exchange-Agentic-AI
@@ -176,8 +175,7 @@ The following commands can be run from the repository root.
 ### Start a new property search
 
 ```bash
-python3 skills/property-search/scripts/main.py \
-  new "Find me a three-bedroom condo in San Jose under $1.2m"
+python3 skills/property-search/scripts/main.py new "Find me a three-bedroom condo in San Jose under $1.2m"
 ```
 
 If required information is missing, the skill prints the next question. Add answers incrementally:
@@ -185,8 +183,7 @@ If required information is missing, the skill prints the next question. Add answ
 ```bash
 python3 skills/property-search/scripts/main.py update city "San Jose"
 python3 skills/property-search/scripts/main.py update budget "1200000"
-python3 skills/property-search/scripts/main.py update preference \
-  "A three-bedroom condo with two baths and at least 1500 sqft"
+python3 skills/property-search/scripts/main.py update preference  "A three-bedroom condo with two baths and at least 1500 sqft"
 ```
 
 Once the required fields are present, run the search:
@@ -226,8 +223,7 @@ python3 skills/rag/scripts/create_vectorstore.py
 ### Format listings for WhatsApp
 
 ```bash
-python3 skills/whatapps-formating/scripts/cli.py \
-  skills/property-search/scripts/memory/similar_res.json 5
+python3 skills/whatapps-formating/scripts/cli.py  skills/property-search/scripts/memory/similar_res.json 5
 ```
 
 ### Send email
@@ -235,19 +231,18 @@ python3 skills/whatapps-formating/scripts/cli.py \
 The email workflow is intentionally two-step: show the draft first, then run the command only after explicit approval.
 
 ```bash
-python3 skills/email/scripts/main.py \
-  "Your property results" \
+python3 skills/email/scripts/main.py "Your property results" 
   "Here are the properties you requested."
 ```
 
 ## Data model expectations
 
-The SQL scripts expect an `idx_exchange` database containing, at minimum:
+The SQL scripts expect an `mls` database containing, at minimum:
 
 - `rets_property` — Active listing records, including city, price, beds, baths, square footage, property type, and listing metadata.
 - `california_sold` — Historical residential sales used for market statistics and comparable-property validation.
 
-The exact column names are referenced directly in the SQL queries. If your IDX import uses a different schema, update the queries in `skills/property-search/scripts/database.py` and `skills/market-stats/scripts/trend_analysis.py` accordingly.
+The exact column names are referenced directly in the SQL queries. If your mls database uses a different schema, update the queries in `skills/property-search/scripts/database.py` and `skills/market-stats/scripts/trend_analysis.py` accordingly.
 
 ## Repository layout
 
