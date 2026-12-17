@@ -29,7 +29,7 @@ Example:
 
 ```python
 
-python3 "{baseDir}/whatapps-formating/scripts/cli.py" "Path_to_results.json"
+python3 "{baseDir}/whatapps-formating/scripts/cli.py" "Path_to_results.json" "amount of listings to print"
 
 ```
 
